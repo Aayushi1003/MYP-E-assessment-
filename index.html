@@ -377,9 +377,9 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);pad
 <section class="sec wrap" id="results" style="padding-bottom:60px">
   <div class="sech"><h2>Results</h2><p>Objective items mark automatically when you finish. Written answers are marked by the teacher in the table below.</p></div>
   <div class="res">
-    <div class="btns" style="display:flex;flex-wrap:wrap;gap:8px"><button class="pri" id="finish">Finish and mark</button><button id="copy">Copy result summary</button><button id="clear">Clear all answers</button></div>
+    <div class="btns" style="display:flex;flex-wrap:wrap;gap:8px"><button class="pri" id="finish">Finish and mark</button><button class="pri" id="pdf">Download answers (PDF)</button><button id="copy">Copy result summary</button><button id="clear">Clear all answers</button></div>
     <div id="clearAsk" style="display:none;margin-top:10px" class="box">Delete every answer and all lab data on this device? <button id="clearYes" class="pri">Yes, clear</button> <button id="clearNo">Cancel</button></div>
-    <textarea id="copyBox" readonly></textarea>
+    <p id="pdfMsg" class="note" role="status" style="margin:10px 0 0"></p><textarea id="copyBox" readonly></textarea>
     <div id="out" style="display:none">
       <div class="tot"><b id="tot">0</b><span>/ 100</span><span id="grade"></span></div>
       <div class="scroll rt"><table><thead><tr><th>Question</th><th>Criterion</th><th>Type</th><th class="n">Max</th><th class="n">Mark</th></tr></thead><tbody id="rtab"></tbody></table></div>
@@ -428,7 +428,7 @@ drawOrd();
 
 /* ---------- processed table C ---------- */
 const ALC=[['methanol','CH₃OH',32.04,726,1],['ethanol','C₂H₅OH',46.07,1367,2],['propan-1-ol','C₃H₇OH',60.10,2021,3],['butan-1-ol','C₄H₉OH',74.12,2676,4],['pentan-1-ol','C₅H₁₁OH',88.15,3329,5]];
-$('#q16').innerHTML=ALC.map(([n,f,M],i)=>`<tr><td>${n}</td><td>${f}</td><td class="n">${M.toFixed(2)}</td>${['m','t','q','n','h'].map(c=>`<td><input type="text" inputmode="decimal" id="q16${c}${i}" aria-label="${n} ${c}"></td>`).join('')}</tr>`).join('');
+$('#q16').innerHTML=ALC.map(([n,f,M],i)=>`<tr><td>${n}</td><td>${f}</td><td class="n">${M.toFixed(2)}</td>${[['m','mean mass burned / g'],['t','mean temperature change / °C'],['q','q / J'],['n','n / mol'],['h','ΔHc / kJ mol⁻¹']].map(([c,l])=>`<td><input type="text" inputmode="decimal" id="q16${c}${i}" aria-label="${n}: ${l}"></td>`).join('')}</tr>`).join('');
 
 /* ---------- generic autosave ---------- */
 const fields=()=>document.querySelectorAll('input,select,textarea:not(#copyBox)');
@@ -572,6 +572,60 @@ $('#copy').onclick=async()=>{mark();const s=S.sum,t=`MYP Chemistry e-Assessment 
  setTimeout(()=>$('#copy').textContent='Copy result summary',2500)};
 $('#clear').onclick=()=>$('#clearAsk').style.display='block';$('#clearNo').onclick=()=>$('#clearAsk').style.display='none';
 $('#clearYes').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}location.reload()};
+
+/* ---------- PDF of answers ---------- */
+let DL=null;const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+if(inClaude)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+const asc=t=>String(t??'').replace(/⁻([¹²³]+)/g,(m,d)=>'^-'+d.replace(/¹/g,'1').replace(/²/g,'2').replace(/³/g,'3')).replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-8320)).replace(/²/g,'^2').replace(/³/g,'^3').replace(/¹/g,'1')
+ .replace(/Δ/g,'Delta ').replace(/⇌/g,'<=>').replace(/→/g,'->').replace(/≈/g,'~').replace(/₹/g,'Rs ').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/[×]/g,'x').replace(/·/g,'-').replace(/[–—−]/g,'-').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/≡/g,'#').replace(/[^\x00-\xFF]/g,'?');
+const loadJs=()=>window.jspdf?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+const txt=el=>{if(!el)return '';const k=el.cloneNode(true);k.querySelectorAll('.mk').forEach(m=>m.remove());return k.textContent.replace(/\s+/g,' ').trim()};
+function collect(q){const out=[],seen=new Set();
+ q.querySelectorAll('input,select,textarea,ol.ord').forEach(el=>{
+  if(el.matches('ol.ord')){out.push(['Your order',S.ord.map((k,i)=>(i+1)+'. '+STEPS[k]).join('\n')]);return}
+  if(el.type==='radio'){if(seen.has(el.name))return;seen.add(el.name);const ch=q.querySelector(`input[name="${el.name}"]:checked`);out.push([txt(el.closest('.part')?.querySelector('p')),ch?txt(ch.closest('label')):'(no answer)']);return}
+  if(el.type==='checkbox'){if(seen.has('cb'))return;seen.add('cb');const l=[...q.querySelectorAll('input[type=checkbox]:checked')].map(c=>txt(c.closest('label')));out.push(['Apparatus selected',l.length?l.join(', '):'(none)']);return}
+  if(el.id&&el.id.startsWith('q16')&&!el.value.trim())return;
+  let lab=txt(document.querySelector(`label[for="${el.id}"]`))||el.getAttribute('aria-label')||'';
+  const fm=el.closest('.grid2>div')?.querySelector('.fm');if(fm)lab=txt(fm)+(lab&&!el.getAttribute('aria-label')?' - '+lab:'');
+  if(!lab){const pt=el.closest('.part');lab=pt?txt(pt.querySelector('p')):'Answer'}
+  const v=el.tagName==='SELECT'?(el.value?el.options[el.selectedIndex].text:'(no answer)'):(el.value.trim()||'(no answer)');
+  out.push([lab,v])});return out}
+async function buildPdf(){await loadJs();const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+ const M=16,PW=210-2*M;let y=18;
+ const need=h=>{if(y+h>282){doc.addPage();y=18}};
+ const line=(t,size=10,style='normal',color=[20,25,45],indent=0,gap=1.5)=>{doc.setFont('helvetica',style);doc.setFontSize(size);doc.setTextColor(...color);
+  const ls=doc.splitTextToSize(asc(t),PW-indent),h=size*.42;ls.forEach(l=>{need(h+1);doc.text(l,M+indent,y);y+=h+.6});y+=gap};
+ const table=(head,rows,w)=>{const draw=(r,b)=>{need(6);doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(8.5);let x=M;r.forEach((c,i)=>{doc.text(doc.splitTextToSize(asc(c),w[i]-2)[0]||'',x,y);x+=w[i]});y+=5};draw(head,1);if(rows.length)rows.forEach(r=>draw(r,0));else{need(6);doc.setFont('helvetica','italic');doc.setFontSize(8.5);doc.text('(no data recorded)',M,y);y+=5}y+=2};
+ doc.setFillColor(11,31,75);doc.rect(0,0,210,30,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('MYP Chemistry e-Assessment 2 - Student answers',M,13);
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(asc(`Fountainhead School - MYP Sciences: Chemistry - 2026-27 - 100 marks`),M,20);
+ const d=new Date();doc.text(asc(`Student: ${val('sname')||'-'}    Class: ${val('sclass')||'-'}    Saved: ${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}    Time left: ${$('#clock').textContent}`),M,26);y=40;
+ const secs=[['crit-a','Criterion A - Knowing and understanding (28 marks)'],['crit-b','Criterion B - Inquiring and designing (24 marks)'],['crit-c','Criterion C - Processing and evaluating (24 marks)'],['crit-d','Criterion D - Reflecting on the impacts of science (24 marks)']];
+ for(const [id,title] of secs){need(14);doc.setDrawColor(224,17,95);doc.setLineWidth(.8);doc.line(M,y-4,M,y+1);line(title,12.5,'bold',[11,31,75],3,3);
+  for(const el of document.querySelectorAll(`#${id} .q, #${id} .bench`)){
+   if(el.matches('.bench')){if(el.id==='benchB'){line('Virtual bench 1 - pilot trials',10.5,'bold');table(['#','Particle size','Initial /g','Lost 30 s /g','Lost 60 s /g','Lost 120 s /g'],S.b.map((r,i)=>[i+1,SIZES[r.s][0],r.m0.toFixed(2),r.a?.toFixed(2)??'',r.b?.toFixed(2)??'',r.c?.toFixed(2)??'']),[8,52,26,26,26,26])}
+    else{line('Virtual bench 2 - calorimetry raw data',10.5,'bold');table(['#','Alcohol','Burner before /g','after /g','T initial /C','T final /C'],S.c.map((r,i)=>[i+1,ALC[r.a][0],r.m1.toFixed(2),r.m2.toFixed(2),r.T1.toFixed(1),r.T2.toFixed(1)]),[8,34,34,28,32,32])}continue}
+   const h=el.querySelector('.qh');if(!h)continue;
+   need(12);line(txt(h.querySelector('h3'))+'  ['+txt(h.querySelector('.mk'))+']',10.5,'bold',[11,31,75],0,1);
+   if(el.querySelector('#q15s')){line(txt($('#q15s')),9.5,'normal',[60,60,60],4);continue}
+   const ans=collect(el);if(!ans.length)line('(no answer)',9.5,'italic',[110,110,110],4);
+   ans.forEach(([l,v])=>{if(l&&l!=='Answer')line(l,8.5,'italic',[90,98,122],4,.4);line(v,10,'normal',v==='(no answer)'?[150,150,150]:[20,25,45],4,2)});
+   if(el.querySelector('#graph')){const pts=ALC.map((a,i)=>S.f['q16h'+i]?a[0]+': '+S.f['q16h'+i]:null).filter(Boolean);line('Values plotted: '+(pts.join('; ')||'none'),9,'normal',[90,98,122],4)}
+  }}
+ mark();const s=S.sum;need(30);line('Marks',12.5,'bold',[11,31,75],0,2);
+ line(`Auto-marked items: ${QS.filter(q=>q[2]==='auto').reduce((a,q)=>a+auto(q[0]),0)} / 34`,10);
+ const tm=QS.filter(q=>q[2]==='teacher'&&S.tm[q[0]]!=null&&S.tm[q[0]]!=='');
+ line(tm.length?`Teacher-marked items entered: ${tm.length} of 19`:'Written answers (66 marks) not yet marked by the teacher.',10);
+ line(`Total so far: ${+s.tot.toFixed(1)} / 100   (A ${+s.cr.A.toFixed(1)}/28 - B ${+s.cr.B.toFixed(1)}/24 - C ${+s.cr.C.toFixed(1)}/24 - D ${+s.cr.D.toFixed(1)}/24)`,10,'bold');
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(140,140,140);doc.text(`Page ${i} of ${n}`,210-M,292,{align:'right'})}
+ return doc.output('blob')}
+$('#pdf').onclick=async()=>{const b=$('#pdf'),msg=$('#pdfMsg');b.disabled=true;msg.textContent='Preparing your PDF…';
+ try{const blob=await buildPdf();const fn=('MYP Chemistry answers '+(val('sname')||'student')).replace(/[^A-Za-z0-9 _.-]/g,'').trim()+'.pdf';
+  if(inClaude){const dl=DL||await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),8000))]);
+   if(!dl){msg.textContent='Downloads are not available in this view. Open the page in a browser to save the PDF.';return}
+   try{await dl.save({filename:fn,data:blob});msg.textContent='PDF saved: '+fn}catch(e){msg.textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download is already waiting for your answer. Try again in a moment.':'The PDF could not be saved here ('+(e&&e.code||'error')+'). Open the page in a browser and try again.'}}
+  else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='PDF downloaded: '+fn}
+ }catch(e){msg.textContent='Could not build the PDF. Check your internet connection and try again.'}finally{b.disabled=false}};
 }
 </script>
 </body>
