@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYP Chemistry e-Assessment</title>
+<meta name="claude:search" content="A 100-mark MYP Chemistry on-screen practice examination covering reaction rates, equilibrium, the Haber process, organic chemistry, polymers, soaps and plastics. Students answer multiple-choice, labelling, ordering and written questions, run two virtual labs (calcium carbonate particle size and alcohol calorimetry) whose results fill data tables and a live graph, then watch a captioned video case study on enzyme hubs that recycle polyester textile waste, with six stakeholder perspectives on fairness and development. It looks like an IB MYP eAssessment paper with criterion sections A to D, a timer, autosave and a marking summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm exam paper — clinical, nothing decorative.
+   IDEA: an on-screen MYP eAssessment booklet with a working lab bench inside it.
+   PICTURE: the two virtual benches (flask on balance; burner under a copper can) drawn large.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for marks/actions; Red Hat Display + Text.
+   LAYOUT: one 1000px column, sticky criterion bar, each question a panel with its mark tag. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a38);--ink:light-dark(#0d1530,#e8ecf7);--mute:light-dark(#56607a,#9aa5c2);--line:light-dark(#d5dbe8,#24305a);--navy:#0b1f4b;--mag:#e0115f;--soft:light-dark(#f5f7fb,#142046);--ok:#1b7f4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button{min-height:44px;border-radius:8px;border:1.5px solid var(--navy);background:var(--panel);padding:8px 16px;cursor:pointer;font-weight:700}
+button.pri{background:var(--mag);border-color:var(--mag);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--soft);font-size:14px}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:clamp(26px,4vw,52px) 0 26px}
+.top .sch{opacity:.8;font-size:15px}
+.top h1{font-size:clamp(30px,5vw,48px);margin:8px 0 10px}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:16px 0}
+.units div{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700}
+.meta span b{color:#ff7aa8}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.who label{font-size:14px;opacity:.85}
+.who input{background:#fff;color:#0d1530;border:0}
+.instr{font-size:14px;opacity:.85;margin-top:14px;max-width:70ch}
+</style>
+<header class="top"><div class="wrap">
+  <div class="sch">Fountainhead School · MYP Sciences: Chemistry · 2026–27 · Practice e-Assessment 2</div>
+  <h1>How can we shift the balance — and can we make anything we want?</h1>
+  <div class="units">
+    <div><b>Unit 1</b> · How can we shift the balance of a reaction? · rates, catalysts &amp; enzymes, equilibrium, Haber process · SDG 12</div>
+    <div><b>Unit 2</b> · Does organic chemistry mean we can make anything we want? · homologous series, IUPAC, esters, isomers, crude oil, polymers, soaps, plastics · SDG 9</div>
+  </div>
+  <div class="meta"><span><b>100</b> marks</span><span><b>120</b> minutes</span><span>A 28 · B 24 · C 24 (virtual lab) · D 24 (video case study)</span></div>
+  <div class="who">
+    <div><label for="sname">Student name</label><input id="sname" type="text" autocomplete="off"></div>
+    <div><label for="sclass">Class / section</label><input id="sclass" type="text" autocomplete="off"></div>
+  </div>
+  <p class="instr">Answer every question. Marks are shown on each question. Use the virtual lab benches to collect your own data — no results are provided. Your answers save automatically in this browser.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1.5px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:8px}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px}
+.bar nav a{padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.bar nav a:hover{background:var(--soft)}
+.timer{margin-left:auto;display:flex;align-items:center;gap:8px}
+#clock{font:800 22px "Red Hat Display";font-variant-numeric:tabular-nums;color:var(--mag);min-width:5ch;text-align:right}
+#clock.low{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.3}}
+</style>
+<div class="bar"><div class="wrap">
+  <nav><a href="#crit-a">A</a><a href="#crit-b">B</a><a href="#crit-c">C</a><a href="#crit-d">D</a><a href="#results">Results</a></nav>
+  <div class="timer"><span id="clock">120:00</span><button id="tbtn">Start</button></div>
+</div></div>
+
+<style>
+.sec{padding:34px 0 10px}
+.sech{border-left:6px solid var(--mag);padding-left:14px;margin-bottom:18px}
+.sech h2{font-size:clamp(24px,3.4vw,32px)}
+.sech p{margin:4px 0 0;color:var(--mute)}
+.q{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.6vw,26px);margin:0 0 18px}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.qh h3{font-size:19px}
+.mk{flex:none;background:var(--navy);color:#fff;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.part{margin-top:14px}.part>p:first-child{margin-top:0}
+.mcq{display:grid;gap:6px;margin:8px 0 4px}
+.mcq label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+.mcq label:has(input:checked){border-color:var(--mag);background:var(--soft)}
+.mcq input{margin-top:5px;accent-color:var(--mag)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fm{font-family:ui-monospace,Menlo,monospace;font-size:17px;background:var(--soft);border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:6px}
+.box{background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0}
+.eq{font-size:18px;text-align:center;padding:10px;font-weight:500}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lbl{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.cnt{font-size:13px;color:var(--mute);text-align:right}
+</style>
+
+<!-- ===================== CRITERION A ===================== -->
+<section class="sec wrap" id="crit-a">
+  <div class="sech"><h2>Criterion A · Knowing and understanding</h2><p>Questions 1–7 · 28 marks</p></div>
+
+  <div class="q"><div class="qh"><h3>Question 1 · Multiple choice</h3><span class="mk">6 marks</span></div>
+    <p>Select one answer for each part.</p>
+    <div id="q1"></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 2 · Energy profile of a catalysed reaction</h3><span class="mk">2 marks</span></div>
+    <p>The diagram shows the energy profile for the decomposition of hydrogen peroxide with and without the enzyme catalase. Identify what each label <b>P</b>, <b>Q</b>, <b>R</b> and <b>S</b> represents.</p>
+    <svg viewBox="0 0 460 270" style="width:100%;max-width:560px;display:block;margin:8px auto" role="img" aria-label="Energy profile diagram with labels P, Q, R and S">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M40 20V240H440" />
+        <path d="M60 140H130C175 140 185 30 215 30S260 200 300 200H400" />
+        <path d="M60 140H130C170 140 190 90 215 90S265 200 300 200" stroke-dasharray="6 5" stroke="#e0115f"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6" marker-end="url(#ah)">
+        <line x1="150" y1="140" x2="150" y2="36"/><line x1="185" y1="140" x2="185" y2="96"/><line x1="415" y1="140" x2="415" y2="194"/>
+      </g>
+      <line x1="130" y1="140" x2="425" y2="140" stroke="currentColor" stroke-dasharray="2 4" opacity=".5"/>
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="Red Hat Display" font-weight="800" font-size="17" fill="#e0115f">
+        <text x="134" y="92">P</text><text x="192" y="126">Q</text><text x="424" y="172">R</text><text x="340" y="222">S</text>
+      </g>
+      <line x1="345" y1="209" x2="345" y2="201" stroke="#e0115f" stroke-width="1.5"/>
+      <text x="16" y="130" font-size="13" fill="currentColor" transform="rotate(-90 16 130)" text-anchor="middle">Energy</text>
+      <text x="240" y="262" font-size="13" fill="currentColor" text-anchor="middle">Progress of reaction</text>
+      <text x="62" y="132" font-size="12" fill="currentColor">2H₂O₂</text>
+      <g font-size="12"><line x1="300" y1="22" x2="322" y2="22" stroke="currentColor" stroke-width="2"/><text x="328" y="26" fill="currentColor">without catalase</text>
+      <line x1="300" y1="40" x2="322" y2="40" stroke="#e0115f" stroke-width="2" stroke-dasharray="6 5"/><text x="328" y="44" fill="currentColor">with catalase</text></g>
+    </svg>
+    <div class="grid2" id="q2"></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 3 · The Haber process</h3><span class="mk">7 marks</span></div>
+    <div class="box eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g) &nbsp;&nbsp; ΔH = −92 kJ mol⁻¹</div>
+    <div class="part"><p><b>(a)</b> The reaction has reached dynamic equilibrium in a closed system. Use Le Chatelier's principle to predict the effect of each change on the position of equilibrium. <span class="mk">4</span></p>
+      <div class="grid2" id="q3a"></div></div>
+    <div class="part"><p><b>(b)</b> A lower temperature would give a higher equilibrium yield of ammonia, yet industry operates at about 450 °C and 200 atm with an iron catalyst. Explain why these conditions are chosen. <span class="mk">3</span></p>
+      <textarea id="q3b"></textarea></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 4 · Enzymes and the steric effect</h3><span class="mk">2 marks</span></div>
+    <p>Catalase rapidly breaks down hydrogen peroxide but has no effect on a much larger peroxide molecule with bulky groups around the O–O bond. Using the ideas of the <b>active site</b> and the <b>steric effect</b>, explain this observation.</p>
+    <textarea id="q4"></textarea>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 5 · Homologous series</h3><span class="mk">5 marks</span></div>
+    <p>Classify each compound into its homologous series.</p>
+    <div class="grid2" id="q5"></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 6 · IUPAC nomenclature</h3><span class="mk">4 marks</span></div>
+    <p>Give the IUPAC name of each compound.</p>
+    <div class="grid2" id="q6"></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 7 · Isomers</h3><span class="mk">2 marks</span></div>
+    <p>Butane and 2-methylpropane both have the molecular formula C₄H₁₀.</p>
+    <div class="part"><p><b>(a)</b> State the type of isomerism shown by these two compounds. <span class="mk">1</span></p><input type="text" id="q7a"></div>
+    <div class="part"><p><b>(b)</b> Write the condensed structural formula <b>and</b> the IUPAC name of one structural isomer of C₅H₁₂. <span class="mk">1</span></p><input type="text" id="q7b"></div>
+  </div>
+</section>
+
+<!-- ===================== CRITERION B ===================== -->
+<style>
+.bench{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(14px,2.4vw,22px);margin:6px 0 18px}
+.bench h3{font-size:20px;margin-bottom:4px}
+.bench .sub{opacity:.75;font-size:14px;margin:0 0 12px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}}
+.stage{background:#122a5e;border-radius:12px;padding:8px}
+.stage svg{width:100%;height:auto;display:block}
+.ctl{display:grid;gap:12px;align-content:start}
+.ctl label{font-size:14px;opacity:.85;display:block;margin-bottom:3px}
+.ctl select{background:#fff;color:#0d1530;border:0}
+.ctl button{background:transparent;color:#fff;border-color:#8fa3d6}
+.ctl button.pri{background:var(--mag);border-color:var(--mag)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.read div{background:#06122e;border-radius:9px;padding:8px 12px}
+.read small{display:block;opacity:.7;font-size:13px}
+.read b{font:700 24px ui-monospace,Menlo,monospace;color:#7df0b2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bench table{background:#fff;color:#0d1530;border-radius:8px;overflow:hidden}
+.bench th{background:#dfe5f3;color:#0d1530}
+.bench td,.bench th{border-color:#c7cfe2}
+.x{min-height:32px;padding:2px 10px;border-color:#c7cfe2;color:#b00040;background:#fff}
+.empty{color:#56607a;font-style:italic;text-align:center}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.chk label{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer}
+.chk label:has(input:checked){border-color:var(--mag);background:var(--soft)}
+.chk input{accent-color:var(--mag);width:18px;height:18px}
+.ord{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.ord li{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px 6px 12px;background:var(--panel)}
+.ord li span{flex:1}
+.ord li button{min-height:40px;min-width:44px;padding:0}
+</style>
+<section class="sec wrap" id="crit-b">
+  <div class="sech"><h2>Criterion B · Inquiring and designing</h2><p>Questions 8–14 · 24 marks</p></div>
+
+  <div class="q">
+    <p><b>Context.</b> Limestone and marble (calcium carbonate) are worn away by acid rain, and crushed limestone of different grades is used to neutralise acidic soils and lakes. A student wants to find out how the <b>particle size of calcium carbonate</b> affects the rate of its reaction with dilute hydrochloric acid.</p>
+    <div class="box eq">CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)</div>
+    <p>Use the virtual bench to carry out pilot trials before you plan. Carbon dioxide escapes through the cotton wool plug, so the balance reading falls as the reaction proceeds.</p>
+  </div>
+
+  <div class="bench" id="benchB">
+    <h3>Virtual bench 1 · Calcium carbonate and acid on a balance</h3>
+    <p class="sub">Fixed for every pilot trial: 5.00 g CaCO₃, 50.0 cm³ of 1.0 mol dm⁻³ HCl, 25 °C. Each trial runs for 120 s.</p>
+    <div class="bgrid">
+      <div class="stage"><svg id="svgB" viewBox="0 0 400 300" aria-label="Conical flask with cotton wool plug on a top-pan balance"></svg></div>
+      <div class="ctl">
+        <div><label for="bSize">Particle size of CaCO₃</label><select id="bSize"></select></div>
+        <div><label for="bSpeed">Simulation speed</label><select id="bSpeed"><option value="1">Real time</option><option value="4" selected>4×</option><option value="10">10×</option></select></div>
+        <div class="read"><div><small>Balance / g</small><b id="bMass">—</b></div><div><small>Stopwatch / s</small><b id="bTime">0</b></div></div>
+        <div class="btns"><button class="pri" id="bStart">Add CaCO₃ and start</button><button id="bReset">Reset</button></div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px">Pilot-trial table (fills in automatically; mass lost = initial reading − reading at that time)</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Particle size</th><th>Initial balance reading / g ±0.01</th><th>Mass lost at 30 s / g</th><th>at 60 s / g</th><th>at 120 s / g</th><th></th></tr></thead><tbody id="bTable"></tbody></table></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 8 · Research question</h3><span class="mk">3 marks</span></div>
+    <p>Formulate a focused research question for this investigation. Include the independent and dependent variables and how the dependent variable will be measured.</p>
+    <textarea id="q8" style="min-height:80px"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 9 · Hypothesis</h3><span class="mk">4 marks</span></div>
+    <p>Formulate a testable hypothesis and explain it using collision theory.</p>
+    <textarea id="q9"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 10 · Variables</h3><span class="mk">4 marks</span></div>
+    <p>Select the independent variable, the dependent variable and two control variables.</p>
+    <div class="grid2" id="q10"></div></div>
+
+  <div class="q"><div class="qh"><h3>Question 11 · Apparatus</h3><span class="mk">3 marks</span></div>
+    <p>Select <b>only</b> the apparatus needed to measure the rate by the mass-loss method used on the bench. Incorrect selections lose marks.</p>
+    <div class="chk" id="q11"></div></div>
+
+  <div class="q"><div class="qh"><h3>Question 12 · Method</h3><span class="mk">3 marks</span></div>
+    <p>The steps of the method are jumbled. Use the arrows to put them in the correct order.</p>
+    <ol class="ord" id="q12"></ol></div>
+
+  <div class="q"><div class="qh"><h3>Question 13 · Collecting sufficient data</h3><span class="mk">3 marks</span></div>
+    <p>Using your pilot trials, state how many particle sizes you will test, how often you will record the mass, for how long, and how many repeats. Justify each choice.</p>
+    <textarea id="q13"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 14 · Safety, ethics and the environment</h3><span class="mk">4 marks</span></div>
+    <p>Identify <b>two</b> hazards in this investigation and how to reduce each risk. Then describe how the student could dispose of the waste and reduce the amount of chemicals used, in line with SDG 12 (responsible consumption and production).</p>
+    <textarea id="q14"></textarea></div>
+</section>
+
+<!-- ===================== CRITERION C ===================== -->
+<style>
+.pt input{min-height:38px;padding:6px 8px;text-align:right;width:100%;min-width:84px}
+.datab{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 16px;font-size:15px}
+</style>
+<section class="sec wrap" id="crit-c">
+  <div class="sech"><h2>Criterion C · Processing and evaluating</h2><p>Questions 15–21 · 24 marks</p></div>
+
+  <div class="q">
+    <p><b>Context.</b> Alcohols are used as fuels (for example bio-ethanol blended into petrol). A student investigates how the <b>number of carbon atoms in an alcohol</b> affects its <b>enthalpy of combustion</b>, by burning each alcohol in a spirit burner under a copper can containing 100 g of water.</p>
+    <p><b>Hypothesis being tested:</b> “As the number of carbon atoms in the alcohol increases, the enthalpy of combustion becomes more negative by about the same amount for each extra CH₂ group.”</p>
+  </div>
+
+  <div class="bench" id="benchC">
+    <h3>Virtual bench 2 · Calorimetry of alcohols</h3>
+    <p class="sub">The copper can holds 100 g of water. Light the burner, extinguish it when you choose, then record the trial. Each new trial refills the can with fresh water.</p>
+    <div class="bgrid">
+      <div class="stage"><svg id="svgC" viewBox="0 0 400 320" aria-label="Spirit burner on a balance under a copper can of water with a thermometer"></svg></div>
+      <div class="ctl">
+        <div><label for="cAlc">Alcohol in spirit burner</label><select id="cAlc"></select></div>
+        <div><label for="cSpeed">Simulation speed</label><select id="cSpeed"><option value="1">Real time</option><option value="5" selected>5×</option><option value="20">20×</option></select></div>
+        <div class="read"><div><small>Burner mass / g</small><b id="cMass">—</b></div><div><small>Water temp / °C</small><b id="cTemp">—</b></div><div><small>Stopwatch / s</small><b id="cTime">0</b></div><div><small>Status</small><b id="cStat" style="font-size:17px">Ready</b></div></div>
+        <div class="btns"><button class="pri" id="cLight">Light burner</button><button id="cOut" disabled>Extinguish</button><button id="cRec" disabled>Record trial</button><button id="cNew">New trial</button></div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:14px">Raw data table (fills in when you record a trial; × discards a trial)</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Alcohol</th><th>Burner mass before / g ±0.01</th><th>after / g ±0.01</th><th>Water temp initial / °C ±0.1</th><th>final / °C ±0.1</th><th></th></tr></thead><tbody id="cTable"></tbody></table></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 15 · Data collection</h3><span class="mk">3 marks</span></div>
+    <p>Use the bench to collect data for <b>at least four alcohols</b>, with <b>at least three trials</b> each. Marks are awarded for sufficient, recorded data in the raw data table above.</p>
+    <p id="q15s" class="cnt" style="text-align:left"></p></div>
+
+  <div class="q"><div class="qh"><h3>Question 16 · Processing the data</h3><span class="mk">4 marks</span></div>
+    <div class="box datab"><span>Specific heat capacity of water, c = 4.18 J g⁻¹ °C⁻¹</span><span>Mass of water = 100 g</span><span>q = m c ΔT</span><span>ΔH<sub>c</sub> = −q ÷ n (convert to kJ mol⁻¹)</span></div>
+    <p>Complete the processed data table using the means of your trials. Leave a row blank if you did not test that alcohol.</p>
+    <div class="scroll pt"><table><thead><tr><th>Alcohol</th><th>Formula</th><th>M / g mol⁻¹</th><th>Mean mass burned / g</th><th>Mean ΔT / °C</th><th>q / J</th><th>n / mol</th><th>ΔH<sub>c</sub> / kJ mol⁻¹</th></tr></thead><tbody id="q16"></tbody></table></div>
+  </div>
+
+  <div class="q"><div class="qh"><h3>Question 17 · Worked calculation</h3><span class="mk">3 marks</span></div>
+    <p>Show your full calculation of ΔH<sub>c</sub> for <b>one</b> alcohol, with units and an appropriate number of significant figures.</p>
+    <textarea id="q17"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 18 · Graph and trend</h3><span class="mk">4 marks</span></div>
+    <p>The graph plots the magnitude of your ΔH<sub>c</sub> values (Question 16) against the number of carbon atoms. It updates as you type.</p>
+    <div class="fig" style="min-height:320px"><svg id="graph" role="img" aria-label="Graph of enthalpy of combustion against number of carbon atoms"></svg></div>
+    <p>Describe the trend shown and explain it in terms of the bonds broken and made during combustion.</p>
+    <textarea id="q18"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 19 · Comparison with literature values</h3><span class="mk">3 marks</span></div>
+    <div class="scroll"><table style="max-width:560px"><thead><tr><th>Alcohol</th><th>Data-book ΔH<sub>c</sub> / kJ mol⁻¹</th></tr></thead>
+    <tbody><tr><td>methanol</td><td class="n">−726</td></tr><tr><td>ethanol</td><td class="n">−1367</td></tr><tr><td>propan-1-ol</td><td class="n">−2021</td></tr><tr><td>butan-1-ol</td><td class="n">−2676</td></tr><tr><td>pentan-1-ol</td><td class="n">−3329</td></tr></tbody></table></div>
+    <p>Calculate the percentage difference between your value and the data-book value for <b>ethanol</b>, and comment on what this shows about the accuracy of the method.</p>
+    <textarea id="q19"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 20 · Evaluating the hypothesis</h3><span class="mk">3 marks</span></div>
+    <p>Evaluate the validity of the hypothesis using your processed data and graph.</p>
+    <textarea id="q20"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 21 · Evaluating the method</h3><span class="mk">4 marks</span></div>
+    <p>Identify <b>two</b> weaknesses of the method that affected the reliability or accuracy of the data. Suggest a specific improvement for each and explain how it would improve the data.</p>
+    <textarea id="q21"></textarea></div>
+</section>
+
+<!-- ===================== CRITERION D ===================== -->
+<style>
+.vid{background:#06122e;border-radius:14px;overflow:hidden;margin:0 0 10px}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#06122e}
+.vnote{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 18px}
+.stake td textarea{min-height:80px}.stake td select{min-width:150px}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<section class="sec wrap" id="crit-d">
+  <div class="sech"><h2>Criterion D · Reflecting on the impacts of science</h2><p>Questions 22–27 · 24 marks · Video case study · Global context: fairness and development</p></div>
+
+  <div class="q">
+    <p><b>Watch the video “Second Thread”</b> (about 2½ minutes, silent with captions). It presents an invented solution to textile waste: small <b>Thread Hubs</b> in Surat's textile market, where an engineered enzyme breaks polyester offcuts back down into the monomers they were made from. Six stakeholders give their perspectives. You may pause and replay the video as often as you like. Make notes, because the questions depend on the data and opinions in the video.</p>
+  </div>
+  <div class="vid"><video id="dvid" src="second-thread.mp4" controls muted playsinline preload="metadata" aria-label="Second Thread video case study with captions"></video></div>
+  <div class="vnote"><span>Plays automatically when you scroll to it (muted, captions burnt in)</span><span>Scenario and people are fictional; global data: Textile Exchange (2025), Ellen MacArthur Foundation (2017)</span></div>
+
+  <div class="q"><div class="qh"><h3>Question 22 · The chemistry behind the solution</h3><span class="mk">4 marks</span></div>
+    <p>Using the video and your knowledge of Units 1 and 2, explain:</p>
+    <p>(i) why PET is described as a polyester, and how the enzyme reverses the reaction that formed it<br>(ii) why the enzyme tank is kept at about 70 °C rather than at a higher or lower temperature (refer to the active site, the steric effect and denaturation)<br>(iii) how shredding the offcuts and neutralising the acid affect the rate and the position of equilibrium.</p>
+    <textarea id="q22" style="min-height:150px"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 23 · Using the data</h3><span class="mk">3 marks</span></div>
+    <p>Using the scenario data in the video, calculate:</p>
+    <p>(i) the mass of polyester converted to monomers in one month<br>(ii) the royalty sent to the patent owner each month<br>(iii) the percentage increase in a collector's average daily earnings.</p>
+    <p>Show your working.</p>
+    <textarea id="q23"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 24 · Stakeholder perspectives</h3><span class="mk">6 marks</span></div>
+    <p>Choose <b>three</b> different stakeholders from the video. For each, describe one way the Thread Hubs benefit them and one concern they have, using scientific or numerical evidence from the video where possible.</p>
+    <div class="scroll stake"><table><thead><tr><th style="width:22%">Stakeholder</th><th>Benefit to this stakeholder</th><th>Concern of this stakeholder</th></tr></thead>
+    <tbody><tr><td><select id="q24s0" aria-label="Stakeholder 1"><option value="">— select —</option><option value="Rukhsana (offcut collector)">Rukhsana (offcut collector)</option><option value="Dr Kavya Desai (biochemist)">Dr Kavya Desai (biochemist)</option><option value="Elena Fischer (biotech company)">Elena Fischer (biotech company)</option><option value="Harshad Patel (mill owner)">Harshad Patel (mill owner)</option><option value="Dr Nisha Rao (environmental engineer)">Dr Nisha Rao (environmental engineer)</option><option value="Imran Shaikh (city councillor)">Imran Shaikh (city councillor)</option></select></td><td><textarea id="q24b0" aria-label="Benefit 1"></textarea></td><td><textarea id="q24c0" aria-label="Concern 1"></textarea></td></tr><tr><td><select id="q24s1" aria-label="Stakeholder 2"><option value="">— select —</option><option value="Rukhsana (offcut collector)">Rukhsana (offcut collector)</option><option value="Dr Kavya Desai (biochemist)">Dr Kavya Desai (biochemist)</option><option value="Elena Fischer (biotech company)">Elena Fischer (biotech company)</option><option value="Harshad Patel (mill owner)">Harshad Patel (mill owner)</option><option value="Dr Nisha Rao (environmental engineer)">Dr Nisha Rao (environmental engineer)</option><option value="Imran Shaikh (city councillor)">Imran Shaikh (city councillor)</option></select></td><td><textarea id="q24b1" aria-label="Benefit 2"></textarea></td><td><textarea id="q24c1" aria-label="Concern 2"></textarea></td></tr><tr><td><select id="q24s2" aria-label="Stakeholder 3"><option value="">— select —</option><option value="Rukhsana (offcut collector)">Rukhsana (offcut collector)</option><option value="Dr Kavya Desai (biochemist)">Dr Kavya Desai (biochemist)</option><option value="Elena Fischer (biotech company)">Elena Fischer (biotech company)</option><option value="Harshad Patel (mill owner)">Harshad Patel (mill owner)</option><option value="Dr Nisha Rao (environmental engineer)">Dr Nisha Rao (environmental engineer)</option><option value="Imran Shaikh (city councillor)">Imran Shaikh (city councillor)</option></select></td><td><textarea id="q24b2" aria-label="Benefit 3"></textarea></td><td><textarea id="q24c2" aria-label="Concern 3"></textarea></td></tr></tbody></table></div></div>
+
+  <div class="q"><div class="qh"><h3>Question 25 · Fairness: who should own the enzyme?</h3><span class="mk">4 marks</span></div>
+    <p>Should the enzyme be protected by a patent, with royalties paid to the company that engineered it, or be made open-source and free for cities like Surat to use? Discuss both sides with reference to at least <b>two</b> stakeholders, and reach a conclusion about what is fair.</p>
+    <textarea id="q25" style="min-height:150px"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 26 · Development and a justified recommendation</h3><span class="mk">4 marks</span></div>
+    <p>Evaluate whether Thread Hubs are an example of <b>sustainable development</b> (SDG 9 and SDG 12). Consider the collectors whose cotton blends are rejected and the wastewater and energy concerns. Recommend <b>one</b> change that would make the solution fairer or more sustainable, compare it with an alternative such as buying fewer clothes or designing garments to be recycled, and justify your choice.</p>
+    <textarea id="q26" style="min-height:150px"></textarea></div>
+
+  <div class="q"><div class="qh"><h3>Question 27 · Referencing</h3><span class="mk">3 marks</span></div>
+    <p>In one consistent format, write a full reference for <b>one</b> of the sources quoted in the video, and for <b>one</b> other source you would use to check the claims about enzymes that break down PET. Explain why your chosen source is reliable.</p>
+    <textarea id="q27"></textarea></div>
+</section>
+
+<!-- ===================== RESULTS ===================== -->
+<style>
+.res{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.6vw,26px)}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:6px 0 16px}
+.tot b{font:800 clamp(40px,7vw,60px) "Red Hat Display";color:var(--mag);font-variant-numeric:tabular-nums}
+.tot span{font-size:18px}
+.rt td input{min-height:36px;padding:4px 8px;width:5em;text-align:right}
+.rt td.auto{color:var(--ok);font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+#copyBox{display:none;margin-top:10px}
+</style>
+<section class="sec wrap" id="results" style="padding-bottom:60px">
+  <div class="sech"><h2>Results</h2><p>Objective items mark automatically when you finish. Written answers are marked by the teacher in the table below.</p></div>
+  <div class="res">
+    <div class="btns" style="display:flex;flex-wrap:wrap;gap:8px"><button class="pri" id="finish">Finish and mark</button><button id="copy">Copy result summary</button><button id="clear">Clear all answers</button></div>
+    <div id="clearAsk" style="display:none;margin-top:10px" class="box">Delete every answer and all lab data on this device? <button id="clearYes" class="pri">Yes, clear</button> <button id="clearNo">Cancel</button></div>
+    <textarea id="copyBox" readonly></textarea>
+    <div id="out" style="display:none">
+      <div class="tot"><b id="tot">0</b><span>/ 100</span><span id="grade"></span></div>
+      <div class="scroll rt"><table><thead><tr><th>Question</th><th>Criterion</th><th>Type</th><th class="n">Max</th><th class="n">Mark</th></tr></thead><tbody id="rtab"></tbody></table></div>
+      <p class="note" id="crit"></p>
+      <p class="note">The 1–8 level shown is indicative only, using even bands across 100 marks; it is not an official IB grade boundary.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY=JSON.parse(atob("eyJxMSI6IFsiQiIsICJDIiwgIkQiLCAiQSIsICJDIiwgIkIiXSwgInEyIjogWyJldSIsICJlYyIsICJkaCIsICJwciJdLCAicTMiOiBbIlIiLCAiTCIsICJSIiwgIk4iXSwgInE1IjogWyJ5bmUiLCAib2ljIiwgImFuZSIsICJvbCIsICJlbmUiXSwgInE2IjogW1siYnV0YW5lIiwgIm5idXRhbmUiXSwgWyIybWV0aHlscHJvcGFuZSIsICJtZXRoeWxwcm9wYW5lIl0sIFsicHJvcGFuMW9sIiwgIjFwcm9wYW5vbCJdLCBbImV0aHlsZXRoYW5vYXRlIl1dLCAiaXYiOiAic2l6ZSIsICJkdiI6ICJsb3NzIiwgImN2IjogWyJtYXNzIiwgInRlbXAiLCAidm9sIiwgImNvbmMiXSwgImFwIjogWyJmbGFzayIsICJiYWwiLCAiY290IiwgInN3IiwgImN5bCJdLCAib3JkIjogWyJzMSIsICJzMiIsICJzMyIsICJzNCIsICJzNSIsICJzNiJdfQ=="));
+const LS='mypChem100_v3';
+let S={};try{S=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){S={}}
+S.f=S.f||{};S.b=S.b||[];S.c=S.c||[];
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+
+/* ---------- build objective items ---------- */
+const Q1=[
+ ['a','5 g of powdered calcium carbonate reacts faster with excess acid than 5 g of marble chips because the powder…',['has particles with more kinetic energy','has a greater surface area, so collisions with acid particles are more frequent','lowers the activation energy of the reaction','increases the concentration of the acid']],
+ ['b','Which reaction is significantly speeded up by light?',['Neutralisation of sodium hydroxide by hydrochloric acid','Magnesium reacting with dilute hydrochloric acid','Decomposition of silver bromide on photographic film','Dissolving sodium chloride in water']],
+ ['c','A catalyst increases the rate of a reaction because it…',['increases the kinetic energy of the reacting particles','shifts the position of equilibrium to the right','makes the enthalpy change more negative','provides an alternative reaction pathway with a lower activation energy']],
+ ['d','Which statement is true for a reaction at dynamic equilibrium in a closed system?',['The rates of the forward and reverse reactions are equal','The concentrations of reactants and products are equal','Both the forward and reverse reactions have stopped','Only the forward reaction continues']],
+ ['e','In the fractional distillation of crude oil, the fractions collected at the top of the column have…',['long chains and high boiling points','high viscosity and a dark colour','short chains and low boiling points','molecules that are solid at room temperature']],
+ ['f','Ethyl ethanoate is made by heating…',['ethene with steam','ethanol with ethanoic acid and a concentrated sulfuric acid catalyst','ethane with ethanoic acid','ethanol with sodium hydroxide solution']]];
+$('#q1').innerHTML=Q1.map(([k,t,o])=>`<div class="part"><p><b>(${k})</b> ${t}</p><div class="mcq">${o.map((x,i)=>`<label><input type="radio" name="q1${k}" value="${'ABCD'[i]}"><span><b>${'ABCD'[i]}</b> &nbsp;${x}</span></label>`).join('')}</div></div>`).join('');
+
+const sel=(id,label,opts)=>`<div><label class="lbl" for="${id}">${label}</label><select id="${id}"><option value="">— select —</option>${opts.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`;
+const O2=[['re','Energy of reactants'],['pr','Energy of products'],['eu','Activation energy without catalase'],['ec','Activation energy with catalase'],['dh','Enthalpy change, ΔH']];
+$('#q2').innerHTML=['P','Q','R','S'].map(l=>sel('q2'+l,'Label '+l,O2)).join('');
+const O3=[['R','Shifts to the right'],['L','Shifts to the left'],['N','No change']];
+$('#q3a').innerHTML=[['p','(i) Pressure is increased'],['t','(ii) Temperature is increased'],['r','(iii) Ammonia is removed as it forms'],['c','(iv) An iron catalyst is added']].map(([k,t])=>sel('q3'+k,t,O3)).join('');
+const O5=[['ane','Alkane'],['ene','Alkene'],['yne','Alkyne'],['ol','Alcohol'],['oic','Carboxylic acid'],['est','Ester']];
+$('#q5').innerHTML=['HC≡C–CH₃','CH₃CH₂COOH','CH₃CH₂CH₃','CH₃CH₂CH₂OH','CH₂=CH–CH₃'].map((f,i)=>`<div><span class="fm">${f}</span>${sel('q5'+i,'Compound '+'i ii iii iv v'.split(' ')[i],O5)}</div>`).join('');
+$('#q6').innerHTML=['CH₃CH₂CH₂CH₃','CH₃CH(CH₃)CH₃','CH₃CH₂CH₂OH','CH₃COOCH₂CH₃'].map((f,i)=>`<div><span class="fm">${f}</span><input type="text" id="q6${i}" aria-label="IUPAC name of ${f}" autocomplete="off" spellcheck="false"></div>`).join('');
+const O10=[['size','Particle size of calcium carbonate'],['mass','Mass of calcium carbonate'],['loss','Mass of CO₂ lost over time (rate)'],['temp','Temperature of the acid'],['vol','Volume of hydrochloric acid'],['conc','Concentration of hydrochloric acid'],['time','Time of day of the experiment']];
+$('#q10').innerHTML=sel('q10iv','Independent variable',O10)+sel('q10dv','Dependent variable',O10)+sel('q10c1','Control variable 1',O10)+sel('q10c2','Control variable 2',O10);
+const A11=[['bun','Bunsen burner'],['flask','Conical flask'],['bur','Burette'],['bal','Top-pan balance (±0.01 g)'],['evap','Evaporating basin'],['cot','Cotton wool plug'],['sw','Stopwatch'],['fun','Filter funnel and paper'],['cyl','50 cm³ measuring cylinder']];
+$('#q11').innerHTML=A11.map(([v,t])=>`<label><input type="checkbox" id="q11${v}"><span>${t}</span></label>`).join('');
+const STEPS={s1:'Measure 50.0 cm³ of 1.0 mol dm⁻³ hydrochloric acid with a measuring cylinder and pour it into a conical flask.',s2:'Place the flask of acid and 5.00 g of calcium carbonate (in a weighing boat) together on the balance and record the total mass.',s3:'Tip the calcium carbonate into the acid, put the cotton wool plug in the neck and start the stopwatch at the same moment.',s4:'Record the balance reading every 30 s for 5 minutes.',s5:'Repeat steps 1–4 to give three trials for this particle size, then repeat for every other particle size.',s6:'Calculate the mass of CO₂ lost at each time and the mean for each particle size.'};
+if(!S.ord)S.ord=['s4','s1','s6','s3','s5','s2'];
+const drawOrd=()=>{$('#q12').innerHTML=S.ord.map((k,i)=>`<li><b>${i+1}</b><span>${STEPS[k]}</span><button data-u="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-d="${i}" aria-label="Move down" ${i<5?'':'disabled'}>↓</button></li>`).join('')};
+$('#q12').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!=null?i-1:i+1;[S.ord[i],S.ord[j]]=[S.ord[j],S.ord[i]];save();drawOrd();$(`#q12 [data-${b.dataset.u!=null?'u':'d'}="${j}"]`)?.focus()});
+drawOrd();
+
+/* ---------- processed table C ---------- */
+const ALC=[['methanol','CH₃OH',32.04,726,1],['ethanol','C₂H₅OH',46.07,1367,2],['propan-1-ol','C₃H₇OH',60.10,2021,3],['butan-1-ol','C₄H₉OH',74.12,2676,4],['pentan-1-ol','C₅H₁₁OH',88.15,3329,5]];
+$('#q16').innerHTML=ALC.map(([n,f,M],i)=>`<tr><td>${n}</td><td>${f}</td><td class="n">${M.toFixed(2)}</td>${['m','t','q','n','h'].map(c=>`<td><input type="text" inputmode="decimal" id="q16${c}${i}" aria-label="${n} ${c}"></td>`).join('')}</tr>`).join('');
+
+/* ---------- generic autosave ---------- */
+const fields=()=>document.querySelectorAll('input,select,textarea:not(#copyBox)');
+fields().forEach(el=>{const k=el.type==='radio'?el.name+'='+el.value:el.id;if(!k)return;const v=S.f[k];if(v!=null){if(el.type==='radio'||el.type==='checkbox')el.checked=!!v;else el.value=v}});
+document.addEventListener('input',e=>{const el=e.target;if(!el.matches('input,select,textarea')||el.id==='copyBox'||el.closest('.ctl'))return;
+  if(el.type==='radio'){document.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>S.f[r.name+'='+r.value]=r.checked)}
+  else if(el.type==='checkbox')S.f[el.id]=el.checked;else if(el.id)S.f[el.id]=el.value;
+  save();if(el.id.startsWith('q16h'))graph()});
+
+/* ---------- timer ---------- */
+let left=S.left??7200,tick=null;
+const showT=()=>{$('#clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('#clock').classList.toggle('low',left<=300&&left>0)};
+$('#tbtn').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('#tbtn').textContent='Resume';return}
+  if(left<=0)return;$('#tbtn').textContent='Pause';tick=setInterval(()=>{left--;S.left=left;showT();if(left%10==0)save();if(left<=0){clearInterval(tick);tick=null;$('#tbtn').textContent='Time up';save()}},1000)};
+showT();
+
+/* ---------- Bench B: CaCO3 + HCl ---------- */
+const SIZES=[['Large chips (≈10 mm)',.0045],['Medium chips (≈5 mm)',.009],['Small chips (≈2 mm)',.018],['Granules (≈0.5 mm)',.03],['Fine powder',.065]];
+$('#bSize').innerHTML=SIZES.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+const svgB=$('#svgB');
+svgB.innerHTML=`<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#cfe6ff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#cfe6ff" stop-opacity=".35"/></linearGradient></defs>
+<rect x="70" y="232" width="260" height="46" rx="8" fill="#d9dee9"/><rect x="70" y="270" width="260" height="8" rx="3" fill="#a9b2c7"/>
+<rect x="150" y="242" width="100" height="26" rx="4" fill="#06122e"/><text id="bLcd" x="242" y="261" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="17" fill="#7df0b2">0.00</text>
+<rect x="110" y="224" width="180" height="9" rx="2" fill="#bcc4d6"/>
+<path d="M180 70V128L132 214Q128 224 140 224H260Q272 224 268 214L220 128V70" fill="url(#gl)" stroke="#e8f0ff" stroke-width="2.5"/>
+<path id="bLiq" d="M150 182H250L268 214Q272 224 260 224H140Q128 224 132 214Z" fill="#9fd3ff" opacity=".55"/>
+<g id="bSolid"></g><g id="bBub"></g>
+<rect x="176" y="52" width="48" height="24" rx="9" fill="#f4efe2"/><path d="M180 56q8-6 16 0t16 0t10 2" stroke="#d8cfb8" fill="none"/>
+<g id="bGas" fill="#fff" opacity=".5"></g>
+<text x="290" y="120" fill="#c7d3f1" font-size="12">cotton wool plug</text><line x1="288" y1="116" x2="226" y2="66" stroke="#c7d3f1" stroke-width="1"/>
+<text x="290" y="168" fill="#c7d3f1" font-size="12">HCl(aq)</text><text x="200" y="295" text-anchor="middle" fill="#c7d3f1" font-size="12">top-pan balance</text>`;
+let B={run:false,t:0,k:0,m0:0,last:0,row:null};
+const lossB=t=>1.10*(1-Math.exp(-B.k*t));
+const solidB=()=>{const i=+$('#bSize').value,f=B.run||B.t>0?Math.max(0,1-lossB(B.t)/2.2):1;let g='';
+ if(B.t===0&&!B.run){$('#bSolid').innerHTML=`<rect x="290" y="210" width="44" height="10" rx="3" fill="#e8e1cf"/><text x="282" y="204" fill="#c7d3f1" font-size="11">CaCO₃ ${i<4?'chips':'powder'}</text>`;return}
+ const n=[3,6,12,24,60][i],r=[11,7,4.5,2.6,1.4][i]*Math.sqrt(f);
+ for(let j=0;j<n;j++){const x=150+((j*37)%100),y=218-((j*13)%10)*(i>2?1:.6);g+=`<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="#f3efe4"/>`}
+ $('#bSolid').innerHTML=g};
+const drawB=()=>{const m=B.m0?B.m0-lossB(B.t):0;$('#bMass').textContent=B.m0?m.toFixed(2):'—';$('#bLcd').textContent=B.m0?m.toFixed(2):'0.00';$('#bTime').textContent=Math.floor(B.t);
+ const rate=B.run?B.k*1.10*Math.exp(-B.k*B.t):0,nb=Math.min(26,Math.round(rate*900));let g='';
+ for(let j=0;j<nb;j++){const x=146+Math.random()*108,y=188+Math.random()*30;g+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1+Math.random()*2).toFixed(1)}" fill="#fff" opacity=".8"/>`}
+ $('#bBub').innerHTML=g;solidB()};
+const rowsB=()=>{$('#bTable').innerHTML=S.b.length?S.b.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(SIZES[r.s][0])}</td><td class="n">${r.m0.toFixed(2)}</td><td class="n">${r.a==null?'…':r.a.toFixed(2)}</td><td class="n">${r.b==null?'…':r.b.toFixed(2)}</td><td class="n">${r.c==null?'…':r.c.toFixed(2)}</td><td><button class="x" data-x="${i}" aria-label="Discard trial ${i+1}">×</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No pilot trials yet</td></tr>'};
+$('#bTable').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||B.run)return;S.b.splice(+b.dataset.x,1);save();rowsB()};
+const resetB=()=>{if(B.run&&B.row){S.b.splice(S.b.indexOf(B.row),1);rowsB()}B.run=false;B.t=0;B.m0=0;B.row=null;$('#bStart').disabled=false;$('#bSize').disabled=false;drawB()};
+$('#bReset').onclick=resetB;$('#bSize').onchange=()=>{if(!B.run)resetB()};
+$('#bStart').onclick=()=>{resetB();const i=+$('#bSize').value;B.k=SIZES[i][1]*(.9+Math.random()*.2);B.m0=+(184+Math.random()*6).toFixed(2);B.run=true;B.last=performance.now();
+ B.row={s:i,m0:B.m0,a:null,b:null,c:null};S.b.push(B.row);rowsB();$('#bStart').disabled=true;$('#bSize').disabled=true;requestAnimationFrame(stepB)};
+const rd=t=>+(lossB(t)+(Math.random()-.5)*.02).toFixed(2);
+function stepB(now){if(!B.run)return;const dt=(now-B.last)/1000*+$('#bSpeed').value;B.last=now;const t0=B.t;B.t=Math.min(120,B.t+dt);
+ if(t0<30&&B.t>=30)B.row.a=Math.max(0,rd(30));if(t0<60&&B.t>=60)B.row.b=Math.max(0,rd(60));
+ if(B.t>=120){B.row.c=Math.max(0,rd(120));B.run=false;$('#bStart').disabled=false;$('#bSize').disabled=false;save()}
+ if(t0<30&&B.t>=30||t0<60&&B.t>=60||!B.run)rowsB();drawB();if(B.run)requestAnimationFrame(stepB)}
+S.b=S.b.filter(r=>r.c!=null);rowsB();drawB();
+
+/* ---------- Bench C: calorimetry ---------- */
+$('#cAlc').innerHTML=ALC.map((a,i)=>`<option value="${i}">${a[0]} (${a[1]})</option>`).join('');
+const svgC=$('#svgC');
+svgC.innerHTML=`<defs><linearGradient id="cu" x1="0" x2="1"><stop offset="0" stop-color="#a65a2a"/><stop offset=".45" stop-color="#e59a62"/><stop offset="1" stop-color="#7c3f1b"/></linearGradient><radialGradient id="fl" cy=".75"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient></defs>
+<line x1="60" y1="30" x2="60" y2="292" stroke="#8c99b8" stroke-width="6"/><rect x="30" y="288" width="110" height="10" rx="3" fill="#8c99b8"/>
+<line x1="60" y1="70" x2="148" y2="70" stroke="#8c99b8" stroke-width="5"/>
+<rect x="150" y="52" width="110" height="100" rx="6" fill="url(#cu)"/><rect x="150" y="52" width="110" height="10" fill="#c97a44"/>
+<rect x="215" y="16" width="9" height="128" rx="4" fill="#eef4ff" stroke="#b9c6e6"/><rect id="cMerc" x="217.5" y="110" width="4" height="30" fill="#e0115f"/><circle cx="219.5" cy="140" r="6" fill="#e0115f"/>
+<g id="cFlame" opacity="0"><ellipse cx="205" cy="190" rx="14" ry="30" fill="url(#fl)"><animate attributeName="ry" values="30;35;28;32;30" dur=".6s" repeatCount="indefinite"/></ellipse></g>
+<line x1="205" y1="208" x2="205" y2="222" stroke="#2b2b2b" stroke-width="3"/>
+<path d="M175 226h60v30q0 8-8 8h-44q-8 0-8-8z" fill="#cfe6ff" opacity=".4" stroke="#e8f0ff" stroke-width="2"/><rect x="198" y="218" width="14" height="10" fill="#c7cfe2"/>
+<path id="cAlcL" d="M177 240h56v16q0 6-6 6h-44q-6 0-6-6z" fill="#b6e3ff" opacity=".6"/>
+<rect x="140" y="266" width="130" height="24" rx="5" fill="#d9dee9"/><rect x="172" y="270" width="66" height="16" rx="3" fill="#06122e"/><text id="cLcd" x="234" y="283" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#7df0b2">0.00</text>
+<text x="270" y="100" fill="#c7d3f1" font-size="12">copper can,</text><text x="270" y="114" fill="#c7d3f1" font-size="12">100 g water</text>
+<text x="232" y="30" fill="#c7d3f1" font-size="12">thermometer</text><text x="270" y="250" fill="#c7d3f1" font-size="12">spirit burner</text><text x="278" y="284" fill="#c7d3f1" font-size="12">balance</text>`;
+let C={lit:false,t:0,m1:0,m:0,T0:0,T:0,eff:0,rate:0,last:0,done:false};
+if(!S.cm)S.cm={};
+const newC=()=>{const i=+$('#cAlc').value;if(S.cm[i]==null)S.cm[i]=+(165+Math.random()*25).toFixed(2);
+ C={lit:false,t:0,m1:S.cm[i],m:S.cm[i],T0:+(24+Math.random()*2).toFixed(1),eff:.36+Math.random()*.12,rate:.0042*(.85+Math.random()*.3),last:0,done:false};C.T=C.T0;
+ $('#cLight').disabled=false;$('#cOut').disabled=true;$('#cRec').disabled=true;$('#cAlc').disabled=false;$('#cStat').textContent='Ready';drawC()};
+const drawC=()=>{$('#cMass').textContent=C.m.toFixed(2);$('#cLcd').textContent=C.m.toFixed(2);$('#cTemp').textContent=C.T.toFixed(1);$('#cTime').textContent=Math.floor(C.t);
+ const h=Math.min(118,(C.T-15)*1.6);$('#cMerc').setAttribute('y',140-h);$('#cMerc').setAttribute('height',h);$('#cFlame').setAttribute('opacity',C.lit?1:0)};
+function stepC(now){if(!C.lit)return;const dt=(now-C.last)/1000*+$('#cSpeed').value;C.last=now;C.t+=dt;
+ const a=ALC[+$('#cAlc').value],burned=C.rate*C.t;C.m=C.m1-burned;C.T=C.T0+C.eff*burned*a[3]*1000/a[2]/(100*4.18);
+ if(C.T>=90){C.lit=false;$('#cStat').textContent='Too hot – out';$('#cOut').disabled=true;$('#cRec').disabled=false;C.done=true}
+ drawC();if(C.lit)requestAnimationFrame(stepC)}
+$('#cLight').onclick=()=>{C.lit=true;C.last=performance.now();$('#cLight').disabled=true;$('#cOut').disabled=false;$('#cAlc').disabled=true;$('#cStat').textContent='Burning';requestAnimationFrame(stepC)};
+$('#cOut').onclick=()=>{C.lit=false;C.done=true;$('#cOut').disabled=true;$('#cRec').disabled=false;$('#cStat').textContent='Out';drawC()};
+$('#cRec').onclick=()=>{if(!C.done)return;const i=+$('#cAlc').value,m2=+C.m.toFixed(2);S.c.push({a:i,m1:C.m1,m2,T1:C.T0,T2:+(C.T+(Math.random()-.5)*.2).toFixed(1)});S.cm[i]=m2;save();rowsC();$('#cRec').disabled=true;$('#cStat').textContent='Recorded'};
+$('#cNew').onclick=()=>{if(C.lit)return;newC()};
+$('#cAlc').onchange=()=>{if(!C.lit)newC()};
+const rowsC=()=>{$('#cTable').innerHTML=S.c.length?S.c.map((r,i)=>`<tr><td>${i+1}</td><td>${ALC[r.a][0]}</td><td class="n">${r.m1.toFixed(2)}</td><td class="n">${r.m2.toFixed(2)}</td><td class="n">${r.T1.toFixed(1)}</td><td class="n">${r.T2.toFixed(1)}</td><td><button class="x" data-x="${i}" aria-label="Discard trial ${i+1}">×</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No trials recorded yet</td></tr>';
+ const cnt=ALC.map((_,i)=>S.c.filter(r=>r.a===i).length);$('#q15s').textContent='Trials recorded: '+ALC.map((a,i)=>a[0]+' '+cnt[i]).join(' · ')};
+$('#cTable').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;S.c.splice(+b.dataset.x,1);save();rowsC()};
+rowsC();newC();
+
+/* ---------- graph ---------- */
+const G=$('#graph');
+function graph(){const W=G.clientWidth,H=G.clientHeight;if(!W)return;const sm=W<520,L=sm?44:64,R=16,T=16,Bm=48,pw=W-L-R,ph=H-T-Bm;
+ const pts=ALC.map((a,i)=>{const v=parseFloat(String(S.f['q16h'+i]||'').replace(/[−–]/g,'-'));return isFinite(v)&&v!==0?[a[4],Math.abs(v)]:null}).filter(Boolean);
+ const ymax=Math.max(1000,...pts.map(p=>p[1]))*1.1,step=ymax>3000?1000:500,x=c=>L+(c-.5)/5*pw,y=v=>T+ph-v/ymax*ph;
+ let s=`<g font-size="12" fill="currentColor">`;
+ for(let v=0;v<=ymax;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let c=1;c<=5;c++)s+=`<text x="${x(c)}" y="${T+ph+18}" text-anchor="middle">${c}</text>`;
+ s+=`<text x="${L+pw/2}" y="${H-6}" text-anchor="middle">Number of carbon atoms</text><text transform="translate(13 ${T+ph/2}) rotate(-90)" text-anchor="middle">${sm?'|ΔHc| / kJ mol⁻¹':'Magnitude of ΔHc / kJ mol⁻¹'}</text></g>`;
+ s+=`<line x1="${L}" y1="${T}" x2="${L}" y2="${T+ph}" stroke="currentColor"/><line x1="${L}" y1="${T+ph}" x2="${W-R}" y2="${T+ph}" stroke="currentColor"/>`;
+ if(pts.length>1)s+=`<polyline points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}" fill="none" stroke="#e0115f" stroke-width="2"/>`;
+ s+=pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="5" fill="#e0115f"/>`).join('');
+ if(!pts.length)s+=`<text x="${L+pw/2}" y="${T+ph/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Enter ΔHc values in Question 16 to plot</text>`;
+ G.innerHTML=s}
+const roG=new ResizeObserver(graph);roG.observe(G);
+
+/* ---------- video autoplay on scroll ---------- */
+const V=$('#dvid');let vAuto=true;V.addEventListener('pause',()=>{if(V.dataset.sys!=='1')vAuto=false;V.dataset.sys=''});
+const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&vAuto&&V.paused){V.play().catch(()=>{})}else if(!e.isIntersecting&&!V.paused){V.dataset.sys='1';V.pause()}}),{threshold:.6});vio.observe(V);
+
+/* ---------- marking ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[\s\-–]/g,'');
+const QS=[['1','A','auto',6],['2','A','auto',2],['3a','A','auto',4],['3b','A','teacher',3],['4','A','teacher',2],['5','A','auto',5],['6','A','auto',4],['7','A','teacher',2],
+['8','B','teacher',3],['9','B','teacher',4],['10','B','auto',4],['11','B','auto',3],['12','B','auto',3],['13','B','teacher',3],['14','B','teacher',4],
+['15','C','auto',3],['16','C','teacher',4],['17','C','teacher',3],['18','C','teacher',4],['19','C','teacher',3],['20','C','teacher',3],['21','C','teacher',4],
+['22','D','teacher',4],['23','D','teacher',3],['24','D','teacher',4],['25','D','teacher',6],['26','D','teacher',4],['27','D','teacher',3]];
+const val=id=>($('#'+id)||{}).value;
+function auto(q){const K=KEY;switch(q){
+ case '1':return 'abcdef'.split('').filter((k,i)=>(document.querySelector(`input[name=q1${k}]:checked`)||{}).value===K.q1[i]).length;
+ case '2':return ['P','Q','R','S'].filter((l,i)=>val('q2'+l)===K.q2[i]).length*.5;
+ case '3a':return ['p','t','r','c'].filter((l,i)=>val('q3'+l)===K.q3[i]).length;
+ case '5':return [0,1,2,3,4].filter(i=>val('q5'+i)===K.q5[i]).length;
+ case '6':return [0,1,2,3].filter(i=>K.q6[i].includes(norm(val('q6'+i)))).length;
+ case '10':{let m=(val('q10iv')===K.iv)+(val('q10dv')===K.dv);const a=val('q10c1'),b=val('q10c2');m+=K.cv.includes(a);if(b!==a)m+=K.cv.includes(b);return m}
+ case '11':{let g=0,w=0;A11.forEach(([v])=>{if($('#q11'+v).checked)K.ap.includes(v)?g++:w++});return Math.max(0,Math.round((g-w)/K.ap.length*3))}
+ case '12':{let p=0;for(let i=0;i<5;i++)if(K.ord.indexOf(S.ord[i+1])===K.ord.indexOf(S.ord[i])+1)p++;return Math.round(p/5*3)}
+ case '15':{const n=ALC.filter((_,i)=>S.c.filter(r=>r.a===i).length>=3).length;return n>=4?3:n>=3?2:n>=2?1:0}}}
+if(!S.tm)S.tm={};
+function mark(){let tot=0,cr={A:0,B:0,C:0,D:0};
+ $('#rtab').innerHTML=QS.map(([q,c,t,m])=>{let v;if(t==='auto'){v=auto(q)}else{v=Math.min(m,Math.max(0,parseFloat(S.tm[q])||0))}tot+=v;cr[c]+=v;
+  return `<tr><td>Question ${q}</td><td>${c}</td><td>${t==='auto'?'Auto-marked':'Teacher'}</td><td class="n">${m}</td><td class="n ${t==='auto'?'auto':''}">${t==='auto'?v:`<input type="number" min="0" max="${m}" step="0.5" data-tm="${q}" value="${S.tm[q]??''}" aria-label="Teacher mark for question ${q}">`}</td></tr>`}).join('');
+ showTot(tot,cr);$('#out').style.display='block'}
+function showTot(tot,cr){$('#tot').textContent=+tot.toFixed(1);const lv=Math.min(8,Math.max(1,Math.ceil(tot/12.5)));$('#grade').textContent=tot>0?'· indicative level '+lv+' / 8':'';
+ $('#crit').textContent=`Criterion A ${+cr.A.toFixed(1)} / 28 · B ${+cr.B.toFixed(1)} / 24 · C ${+cr.C.toFixed(1)} / 24 · D ${+cr.D.toFixed(1)} / 24`;S.sum={tot,cr}}
+$('#rtab').addEventListener('input',e=>{const q=e.target.dataset.tm;if(!q)return;S.tm[q]=e.target.value;save();
+ let tot=0,cr={A:0,B:0,C:0,D:0};QS.forEach(([q,c,t,m])=>{const v=t==='auto'?auto(q):Math.min(m,Math.max(0,parseFloat(S.tm[q])||0));tot+=v;cr[c]+=v});showTot(tot,cr)});
+$('#finish').onclick=()=>{mark();$('#results').scrollIntoView()};
+$('#copy').onclick=async()=>{mark();const s=S.sum,t=`MYP Chemistry e-Assessment 2 (100 marks)\nStudent: ${val('sname')||'—'}  Class: ${val('sclass')||'—'}\nTotal: ${+s.tot.toFixed(1)} / 100\nA ${+s.cr.A.toFixed(1)}/28 · B ${+s.cr.B.toFixed(1)}/24 · C ${+s.cr.C.toFixed(1)}/24 · D ${+s.cr.D.toFixed(1)}/24\nTime remaining: ${$('#clock').textContent}`;
+ try{await navigator.clipboard.writeText(t);$('#copy').textContent='Copied'}catch(e){const b=$('#copyBox');b.style.display='block';b.value=t;b.select();$('#copy').textContent='Select and copy below'}
+ setTimeout(()=>$('#copy').textContent='Copy result summary',2500)};
+$('#clear').onclick=()=>$('#clearAsk').style.display='block';$('#clearNo').onclick=()=>$('#clearAsk').style.display='none';
+$('#clearYes').onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}location.reload()};
+}
+</script>
+</body>
+</html>
